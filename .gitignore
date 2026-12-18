@@ -1,0 +1,8 @@
+*.o
+*.a
+*.so
+chs_math_rt
+examples/quickstart
+benchmarks/bench_math
+tmp_*
+.chant-cache/
