@@ -16,6 +16,20 @@ task deg_to_rad(deg: NUMBER) -> NUMBER:
 task rad_to_deg(rad: NUMBER) -> NUMBER:
     return [rad] * [RAD_TO_DEG]
 
+# Python math-style alias for rad_to_deg(rad).
+# @param rad Angle in radians
+# @return Angle in degrees
+# @pure
+task degrees(rad: NUMBER) -> NUMBER:
+    return call rad_to_deg([rad])
+
+# Python math-style alias for deg_to_rad(deg).
+# @param deg Angle in degrees
+# @return Angle in radians
+# @pure
+task radians(deg: NUMBER) -> NUMBER:
+    return call deg_to_rad([deg])
+
 # Wraps an angle in radians to the half-open interval [-PI, PI].
 # @param rad Angle in radians
 # @return Normalized angle in [-PI, PI]

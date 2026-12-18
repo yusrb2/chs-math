@@ -15,6 +15,7 @@ test "exp_log precision checks":
     assert call approx_eq(call log10(1000.0), 3.0, 0.000000000001)
     assert call approx_eq(call log2(256.0), 8.0, 0.000000000001)
     assert call approx_eq(call log_base(81.0, 3.0), 4.0, 0.000000000001)
+    assert call approx_eq(call log(81.0, 3.0), 4.0, 0.000000000001)
     assert call approx_eq(call log1p(0.00001), 0.00000999995000033333, 0.000000000001)
     assert call approx_eq(call pow(2.0, 10.0), 1024.0, 0.000000001)
     assert call approx_eq(call pow(-2.0, 3.0), -8.0, 0.000000001)
@@ -24,6 +25,8 @@ test "exp_log precision checks":
 test "trig and hyperbolic precision checks":
     assert call approx_eq(call deg_to_rad(180.0), [PI], 0.000000000001)
     assert call approx_eq(call rad_to_deg([PI]), 180.0, 0.000000000001)
+    assert call approx_eq(call radians(180.0), [PI], 0.000000000001)
+    assert call approx_eq(call degrees([PI]), 180.0, 0.000000000001)
     assert call approx_eq(call wrap_angle_deg(270.0), -90.0, [EPSILON])
     assert call approx_eq(call wrap_angle_rad(2.5 * [PI]), [HALF_PI], 0.000000000001)
     assert call approx_eq(call abs(call wrap_angle_rad(3.0 * [PI])), [PI], 0.000000000001)

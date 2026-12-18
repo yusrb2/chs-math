@@ -40,7 +40,13 @@ task permutations(n: NUMBER, k: NUMBER) -> NUMBER:
         i += 1
     return [res]
 
-# Computes binomial coefficient C(n, k) multiplicatively to avoid early overflow.
+# Python math-style alias for permutations(n, k).
+# @param n Total items (>= 0)
+# @param k Chosen items (>= 0)
+# @return nPk
+# @pure
+task perm(n: NUMBER, k: NUMBER) -> NUMBER:
+    return call permutations([n], [k])
 # @param n Total items (>= 0)
 # @param k Chosen items (>= 0)
 # @return nCk
@@ -64,7 +70,13 @@ task combinations(n: NUMBER, k: NUMBER) -> NUMBER:
         i += 1
     return call round([res])
 
-# Computes Binomial probability mass function P(X = k) for n trials with probability p.
+# Python math-style alias for combinations(n, k).
+# @param n Total items (>= 0)
+# @param k Chosen items (>= 0)
+# @return nCk
+# @pure
+task comb(n: NUMBER, k: NUMBER) -> NUMBER:
+    return call combinations([n], [k])
 # @param n Number of trials (>= 0)
 # @param k Number of successes (0 <= k <= n)
 # @param p Success probability in [0, 1]

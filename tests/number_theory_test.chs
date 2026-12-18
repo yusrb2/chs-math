@@ -28,6 +28,9 @@ test "combinatorics operations":
     assert call factorial(0) is 1
     assert call factorial(6) is 720
     assert call permutations(5, 3) is 60
+    assert call perm(10, 3) is 720
     assert call combinations(52, 5) is 2598960
+    assert call comb(52, 5) is 2598960
+    assert call comb(30, 15) is 155117520
     assert call approx_eq(call binomial_pmf(10, 5, 0.5), 0.24609375, 0.000000001)
     assert call approx_eq(call poisson_pmf(3, 2.0), 0.1804470443154836, 0.000000001)

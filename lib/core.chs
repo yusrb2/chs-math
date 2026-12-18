@@ -245,3 +245,92 @@ task approx_eq_rel(a: NUMBER, b: NUMBER, rel_tol: NUMBER, abs_tol: NUMBER) -> FL
     scale: call max(call abs([a]), call abs([b]))
     tol: call max([abs_tol], [rel_tol] * [scale])
     return [diff] <= [tol]
+
+# Python math-style alias for abs(x).
+# @param x Input number
+# @return |x|
+# @pure
+task fabs(x: NUMBER) -> NUMBER:
+    return call abs([x])
+
+# Python math-style alias for is_finite(x).
+# @param x Input number
+# @return True if x is finite
+# @pure
+task isfinite(x: NUMBER) -> FLAG:
+    return call is_finite([x])
+
+# Python math-style alias for is_inf(x).
+# @param x Input number
+# @return True if x is infinite
+# @pure
+task isinf(x: NUMBER) -> FLAG:
+    return call is_inf([x])
+
+# Python math-style alias for is_nan(x).
+# @param x Input number
+# @return True if x is NaN
+# @pure
+task isnan(x: NUMBER) -> FLAG:
+    return call is_nan([x])
+
+# Computes an accurate floating-point sum using Neumaier compensated summation.
+# @param xs Input list of numbers
+# @return Compensated sum (0 for empty list)
+# @pure
+task fsum(xs: LIST<NUMBER>) -> NUMBER:
+    mut sum: NUMBER = 0.0
+    mut comp: NUMBER = 0.0
+    each x in [xs]:
+        t: [sum] + [x]
+        if call abs([sum]) >= call abs([x]):
+            comp += ([sum] - [t]) + [x]
+        else:
+            comp += ([x] - [t]) + [sum]
+        sum = [t]
+    return [sum] + [comp]
+
+# Decomposes x into [mantissa, exponent] such that x = mantissa * 2^exponent and 0.5 <= |mantissa| < 1.
+# Returns [x, 0] for zero, +/-Inf, or NaN.
+# @param x Input number
+# @return Two-element list [mantissa, exponent]
+# @pure
+task frexp(x: NUMBER) -> LIST<NUMBER>:
+    if [x] == 0 or not call is_finite([x]):
+        return [[x], 0]
+    sgn: call sign([x])
+    mut m: NUMBER = call abs([x])
+    mut e: NUMBER = 0
+    repeat 1080 times:
+        break if [m] >= 0.5 and [m] < 1.0
+        if [m] >= 1.0:
+            m = [m] * 0.5
+            e += 1
+        else:
+            m = [m] * 2.0
+            e = [e] - 1
+    return [[sgn] * [m], [e]]
+
+# Computes m * 2^exp_val (inverse of frexp).
+# @param m Mantissa
+# @param exp_val Integer power of 2
+# @return m * 2^exp_val
+# @pure
+task ldexp(m: NUMBER, exp_val: NUMBER) -> NUMBER:
+    if [m] == 0 or not call is_finite([m]):
+        return [m]
+    if not call is_finite([exp_val]) or call trunc([exp_val]) != [exp_val]:
+        return [NAN]
+    if [exp_val] > 2098:
+        return call sign([m]) * [POS_INF]
+    if [exp_val] < -2098:
+        return 0
+    mut out: NUMBER = [m]
+    if [exp_val] >= 0:
+        repeat [exp_val] times:
+            out = [out] * 2.0
+        return [out]
+    neg_e: -[exp_val]
+    repeat [neg_e] times:
+        out = [out] * 0.5
+    return [out]

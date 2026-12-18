@@ -186,6 +186,14 @@ task log_base(x: NUMBER, base: NUMBER) -> NUMBER:
         return [NAN]
     return call ln([x]) / call ln([base])
 
+# Python math-style alias for log_base(x, base). Use ln(x) for natural logarithm.
+# @param x Positive input
+# @param base Positive base != 1
+# @return log_base(x)
+# @pure
+task log(x: NUMBER, base: NUMBER) -> NUMBER:
+    return call log_base([x], [base])
+
 # Computes ln(1 + x) accurately for x near zero.
 # @param x Input value (> -1)
 # @return ln(1 + x)

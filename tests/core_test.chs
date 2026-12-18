@@ -29,3 +29,18 @@ test "core interpolation, smoothstep, fmod, and approx_eq":
     assert call approx_eq(call smoothstep(0, 1, 0.5), 0.5, [EPSILON])
     assert call approx_eq(call fmod(5.3, 2.0), 1.3, [EPSILON])
     assert call approx_eq_rel(1000000.0, 1000000.0001, 0.000001, 0.000000001)
+
+test "python math aliases, fsum, frexp, ldexp":
+    assert call fabs(-12.5) is 12.5
+    assert call isfinite(42.0)
+    assert not call isfinite([INF])
+    assert call isinf([INF])
+    assert call isnan([NAN])
+    assert call approx_eq(call fsum([10000000000000000.0, 1.0, -10000000000000000.0]), 1.0, [EPSILON])
+    fx: LIST<NUMBER> = call frexp(12.0)
+    get [fx][0] -> [mant] or stop "missing mantissa"
+    get [fx][1] -> [exp_v] or stop "missing exponent"
+    assert call approx_eq([mant], 0.75, [EPSILON])
+    assert [exp_v] is 4
+    assert call approx_eq(call ldexp(0.75, 4), 12.0, [EPSILON])
+    assert call approx_eq(call ldexp(0.0, 5), 0.0, [EPSILON])

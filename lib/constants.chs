@@ -45,6 +45,9 @@ HUGE_1E100: NUMBER = 10000000000000000000000000000000000000000000000000000000000
 # IEEE-754 positive infinity (+Inf).
 POS_INF: NUMBER = [HUGE_1E100] * [HUGE_1E100] * [HUGE_1E100] * [HUGE_1E100]
 
+# Python math-style alias for positive infinity (+Inf).
+INF: NUMBER = [POS_INF]
+
 # IEEE-754 negative infinity (-Inf).
 NEG_INF: NUMBER = -[POS_INF]
 
